@@ -22,14 +22,16 @@ d its codebook workbook.
 d
 d Requires: Stata 16.0 or newer.
 d
-d A test battery ships with the package as an ancillary file; retrieve
-d it with -net get srctag- and run it with -do test_srctag.do-.
+d A test battery ships with the package as an ancillary file. Get it
+d with -ssc install srctag, all- (or, from GitHub, -net get srctag,
+d from(https://raw.githubusercontent.com/ericabooth/srctag-stata-public/main/)-)
+d and run it with -do test_srctag.do-.
 d
 d Authors: Eric A. Booth
 d          Elizabeth Teas
 d Support: eric.a.booth@gmail.com
 d
-d Distribution-Date: 20261126
+d Distribution-Date: 20261130
 d
 f srctag.ado
 f srctag.sthlp

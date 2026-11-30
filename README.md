@@ -118,7 +118,13 @@ route metadata corrections through this file instead.)
 
 ## Testing
 
-A test battery ships as an ancillary file (`net get srctag`):
+A test battery ships as an ancillary file. Get it with `ssc install srctag, all`, or from GitHub with:
+
+```stata
+net get srctag, from("https://raw.githubusercontent.com/ericabooth/srctag-stata-public/main/")
+```
+
+Then run it:
 
 ```bash
 stata-mp -b do test_srctag.do
