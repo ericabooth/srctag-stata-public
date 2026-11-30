@@ -159,7 +159,7 @@ exports, sign/verify, `$` inside tag text, and the 80-column apply receipt.
 ## Authors
 
 - Eric A. Booth — eric.a.booth@gmail.com
-- Elizabeth Teas — elizabeth@farharbor.com
+- Elizabeth Teas — easohns@gmail.com
 
 ## License
 
