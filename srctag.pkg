@@ -3,8 +3,8 @@ d srctag: modules to stamp variables with source lineage and search it
 d
 d srctag writes a variable's origin -- source, vintage, notes, and the
 d structured fields agency, dataset, url, and category -- into its
-d characteristics, the metadata slot that survives save and travels
-d with the dataset through every later merge and append. It refuses to
+d characteristics, the metadata slot that Stata saves with the dataset
+d and keeps through every later merge and append. It refuses to
 d change an existing tag unless told replace, keeps a dataset-level
 d manifest of every source in _dta[sources], and can sign the data
 d with -datasignature- so stale provenance is caught instead of
@@ -22,16 +22,16 @@ d its codebook workbook.
 d
 d Requires: Stata 16.0 or newer.
 d
-d A test battery ships with the package as an ancillary file. Get it
+d The package includes a test battery as an ancillary file. Get it
 d with -ssc install srctag, all- (or, from GitHub, -net get srctag,
 d from(https://raw.githubusercontent.com/ericabooth/srctag-stata-public/main/)-)
 d and run it with -do test_srctag.do-.
 d
-d Authors: Eric A. Booth
-d          Elizabeth Teas
+d Authors: Eric A. Booth, Sr Researcher, Texas 2036
+d          Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC
 d Support: eric.a.booth@gmail.com
 d
-d Distribution-Date: 20261130
+d Distribution-Date: 20261210
 d
 f srctag.ado
 f srctag.sthlp

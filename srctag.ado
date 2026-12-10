@@ -1,5 +1,7 @@
-*! version 2.0.3  Eric A. Booth and Elizabeth Teas  26nov2026
+*! version 2.0.4  Eric A. Booth and Elizabeth Teas  10dec2026
 *! srctag: stamp variables with their source lineage in characteristics
+*! v2.0.4 wording only: plainer error messages, help text, and comments;
+*!        no change in behavior.
 *! v2.0.3 the apply receipt fits in 80 columns: long lines continue on the
 *!        next line, and the list of skipped variables wraps.
 *! v2.0.2 every write of source_vintage (vintage(), key(source_vintage),
@@ -107,7 +109,7 @@ program define srctag, rclass
 
     * Build the (characteristic, value) pairs this call writes.  source(),
     * vintage(), and notes() are the v1 names the book prints; the src_*
-    * fields are the structured schema.  Both live side by side.
+    * fields are the structured schema.  A call can write both.
     local npairs 0
     if `"`macval(source)'"' != "" {
         local ++npairs
@@ -159,7 +161,7 @@ program define srctag, rclass
         forvalues j = 1/`npairs' {
             local cur : char `v'[`pc`j'']
             if `"`macval(cur)'"' != "" & `"`macval(cur)'"' != `"`macval(pv`j')'"' & "`replace'" == "" {
-                di as err `"srctag: `v' already carries `pc`j'' (`macval(cur)'); add replace to overwrite"'
+                di as err `"srctag: `v' already has `pc`j'' (`macval(cur)'); add replace to overwrite"'
                 exit 110
             }
         }
@@ -239,7 +241,7 @@ program define srctag_show_one
         di as txt "  src_url" _col(20) ": " as res `"{browse "`macval(u)'":`macval(u)'}"'
     }
 
-    * anything else the variable carries, shown so nothing hides
+    * list the variable's other characteristics too, so none goes unseen
     local core source source_vintage source_notes src_agency src_dataset ///
         src_vintage src_category src_url
     local cnames : char `v'[]
@@ -305,7 +307,7 @@ program define srctag_apply, rclass
         capture frame `fr': confirm string variable `need', exact
         if _rc {
             frame drop `fr'
-            di as err "srctag apply: the file must hold string variables varname,"
+            di as err "srctag apply: the file must contain string variables varname,"
             di as err "              charname, and value -- the layout that"
             di as err "              srcfind's saving() writes"
             exit 198
@@ -316,9 +318,9 @@ program define srctag_apply, rclass
     * so when a variable has a source_vintage row, that row sets both names
     * and the variable's src_vintage row is discarded; otherwise an unedited
     * src_vintage row could undo a corrected source_vintage.  Mark each row
-    * with whether its variable has a source_vintage row, and carry the
-    * source_vintage row's value forward so the receipt can tell a benign
-    * duplicate from a discarded disagreement.
+    * with whether its variable has a source_vintage row, and copy that
+    * row's value onto every row of the same variable, so the receipt can
+    * tell a benign duplicate from a discarded disagreement.
     tempvar ord isv hassv svval
     frame `fr' {
         gen long `ord' = _n

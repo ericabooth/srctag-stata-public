@@ -1,5 +1,5 @@
-* test_srctag.do -- behavioral contract for srctag + srcfind v2.0.3
-* Run from the directory holding srctag.ado and srcfind.ado:
+* test_srctag.do -- behavioral contract for srctag + srcfind v2.0.4
+* Run from the directory that contains srctag.ado and srcfind.ado:
 *   do test_srctag.do
 clear all
 adopath ++ "`c(pwd)'"
@@ -54,7 +54,7 @@ srctag trunk, source(dealer)
 local m2 : char _dta[sources]
 assert `"`m2'"' == `"`m'"'
 
-* --- (4) characteristics survive save/use ------------------------------------
+* --- (4) characteristics persist through save/use -----------------------------
 tempfile t
 save "`t'"
 use "`t'", clear
@@ -248,7 +248,7 @@ assert r(n_applied) == 0
 assert r(n_skipped) == 1
 local vv : char mpg[source_vintage]
 assert `"`vv'"' == "2026-07"
-* with replace: the edit lands; unchanged rows report as already current
+* with replace: the edit is applied; unchanged rows report as already current
 srctag apply using "`lin2'.dta", replace
 assert r(n_applied) == 1
 assert r(n_held) == 0
@@ -294,7 +294,7 @@ preserve
     assert "`r(varlist)'" == "q_wage q_hours"
 restore
 
-* --- (20) a $ inside tag text survives show, srcfind, saving(), apply (2.0.1) -
+* --- (20) a $ inside tag text is kept by show, srcfind, saving(), apply (2.0.1)
 preserve
     sysuse auto, clear
     char price[src_url] "https://data.texas.gov/resource/abcd-1234.json?\$where=year>2020&\$limit=5000"
@@ -355,7 +355,7 @@ assert "`b'" == "2024"
 srctag turn, key(source_vintage) value(K1)
 local b : char turn[src_vintage]
 assert "`b'" == "K1"
-* a $ in the vintage survives into src_vintage
+* a $ in the vintage is kept in src_vintage
 srctag weight, vintage("\$where=year>2020")
 local b : char weight[src_vintage]
 assert `"`macval(b)'"' == char(36) + "where=year>2020"
@@ -414,7 +414,7 @@ srctag price mpg, agency(TWC) dataset(annual wage extract) vintage(2019-2021)
 srctag weight, source(assigned at intake) notes(stable across years)
 srctag sign
 tempfile lin22b note22 rcpt22
-* a plain name with no extension (a tempfile name can carry one)
+* a plain name with no extension (a tempfile name can include one)
 local lin22 `"`c(tmpdir)'/srctag_test22_`=runiformint(1, 1e6)'"'
 capture erase `"`lin22'.dta"'
 local ls0 = c(linesize)

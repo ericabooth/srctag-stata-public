@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 2.0.3 26nov2026 Eric A. Booth and Elizabeth Teas}{...}
+{* *! version 2.0.4 10dec2026 Eric A. Booth and Elizabeth Teas}{...}
 {vieweralsosee "srcfind" "help srcfind"}{...}
 {vieweralsosee "[P] char" "help char"}{...}
 {vieweralsosee "[D] notes" "help notes"}{...}
@@ -54,14 +54,15 @@ synonym for {cmd:show}.{p_end}
 
 {pstd}
 {cmd:srctag} writes a variable's origin into its
-{help char:characteristics}, the metadata slot that survives {cmd:save}
-and travels with the dataset through every later {cmd:merge} and
-{cmd:append}. Stamp the sources once at import, and months later
+{help char:characteristics}, the metadata slot that Stata saves with the
+dataset and keeps through every later {cmd:merge} and {cmd:append}. Stamp
+the sources once at import, and months later
 {cmd:srcfind dealer} answers "which variables came from the dealer file?"
 from the file itself rather than from anyone's memory.{p_end}
 
 {pstd}
-Two schemas live side by side. The simple one is {opt source()},
+{cmd:srctag} writes two schemas, and a call can use both. The simple one
+is {opt source()},
 {opt vintage()}, and {opt notes()}, which write the {cmd:source},
 {cmd:source_vintage}, and {cmd:source_notes} characteristics. The
 structured one is {opt agency()}, {opt dataset()}, {opt url()}, and
@@ -125,7 +126,7 @@ schemas' vintage from one call, use {opt vintage()} or
 {phang}
 {cmd:replace} permits an existing tag to be changed. Without it, changing
 a nonempty tag to a different value stops with error 110 and names the
-variable, the characteristic, and the value it already carries.{p_end}
+variable, the characteristic, and the value it already has.{p_end}
 
 
 {marker subcommands}{...}
@@ -134,7 +135,7 @@ variable, the characteristic, and the value it already carries.{p_end}
 {phang}
 {cmd:srctag show} {varlist} prints everything known about each variable's
 lineage: storage type, labels, both schemas' tags, and any other
-characteristics the variable carries. Each tag value is a clickable
+characteristics the variable has. Each tag value is a clickable
 {helpb srcfind} search, and {cmd:src_url} is a clickable {cmd:browse}
 link.{p_end}
 
@@ -163,8 +164,8 @@ recipe.{p_end}
 {phang}
 {cmd:srctag sign} computes the dataset's {helpb datasignature} and stores
 it, with a timestamp, in {cmd:_dta[src_signature]} and
-{cmd:_dta[src_signed]}. Sign after tagging, and the tags carry a
-fingerprint of the data they describe.{p_end}
+{cmd:_dta[src_signed]}. Sign after tagging, so the stored fingerprint
+covers the data the tags describe.{p_end}
 
 {phang}
 {cmd:srctag verify} recomputes the signature and compares. If the data
@@ -181,7 +182,7 @@ first.{p_end}
 {pstd}
 {cmd:srctag} needs nothing beyond Stata 16: no other package is
 required, and {cmd:sign}/{cmd:verify} use Stata's own
-{helpb datasignature}. {bf:srcfind} ships in this package and is the
+{helpb datasignature}. {bf:srcfind} is included in this package and is the
 reader for everything {cmd:srctag} writes; one install provides both
 commands (see {helpb srcfind} for the search, audit, and export side of
 the workflow). Three companion packages, each optional, make the tags do
@@ -191,7 +192,7 @@ more work.{p_end}
 {bf:projectbuilder} (SSC: {cmd:ssc install projectbuilder}) scaffolds a
 project whose generated {cmd:300_labels.do} (the labeling stage of its
 numbered pipeline) is where the tagging belongs: the raw files are
-identified, the analytic file exists, and the do-file already carries a
+identified, the analytic file exists, and the do-file already contains a
 commented {cmd:srctag} block inviting the stamps. Tag there and every
 later stage inherits the lineage. {cmd:projectbuilder check} reports
 whether srctag/srcfind are installed, beside every other companion, with
@@ -255,8 +256,8 @@ restores every tag exactly as stamped:{p_end}
 {txt}{...}
 
 {pstd}
-The last line is {cmd:sign}, not {cmd:verify}: the signature lives in
-dataset-level characteristics, which a CSV cannot carry, so the returned
+The last line is {cmd:sign}, not {cmd:verify}: {cmd:sign} stores the
+signature in dataset-level characteristics, which a CSV cannot store, so the returned
 file has no signature to check. Look the restored data over, then sign
 it fresh.{p_end}
 
@@ -268,7 +269,7 @@ the data. {helpb srcfind}'s {opt saving()} exports every tag as an
 editable dataset, one row per variable per characteristic, and
 {cmd:srctag apply} folds the corrected file back in, with the overwrite
 guard and a receipt that accounts for every row. (Edits typed into the
-{cmd:datadictionary} workbook cannot travel back this way: the workbook
+{cmd:datadictionary} workbook cannot be applied this way: the workbook
 is for reading. Route metadata corrections through this file
 instead.){p_end}
 
@@ -365,12 +366,15 @@ later:{p_end}
 {title:Authors}
 
 {pstd}
-Eric A. Booth{break}
+Eric A. Booth, Sr Researcher, Texas 2036{break}
 {browse "mailto:eric.a.booth@gmail.com":eric.a.booth@gmail.com}{p_end}
 
 {pstd}
-Elizabeth Teas{break}
+Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC{break}
 {browse "mailto:easohns@gmail.com":easohns@gmail.com}{p_end}
+
+{pstd}
+Support: {browse "mailto:eric.a.booth@gmail.com":eric.a.booth@gmail.com}{p_end}
 
 {pstd}
 Companion package to {it:Applied Program Evaluation Using Stata}.{p_end}

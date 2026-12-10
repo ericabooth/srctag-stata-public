@@ -1,11 +1,11 @@
 # srctag + srcfind
 
-Stamp Stata variables with characteristics (meta-information) including: their source lineage, their category (e.g., survey construct, origin, topic), and search these tags/stamps —
+Stamp Stata variables with characteristics (meta-information) including: their source lineage, their category (e.g., survey construct, origin, topic), and search these tags/stamps
 in memory or across a whole folder of `.dta` files. The simplest question
 in applied work is often the hardest to answer on the spot: *where did
 this number come from?* `srctag` writes the answer into each variable's
-characteristics, the metadata slot that survives `save` and travels with
-the dataset through every later `merge` and `append`. `srcfind` reads it
+characteristics, the metadata slot that Stata saves with the dataset and
+keeps through every later `merge` and `append`. `srcfind` reads it
 back on demand.
 
 Companion package to *Applied Program Evaluation Using Stata*
@@ -77,22 +77,22 @@ contains-match by default, `exact`/`wildcard`/`casesensitive` modes,
 `char()` to restrict to one field, `all` to list every tagged variable,
 `untagged` to audit for missing tags, `not` to invert, `dir(folder)` to
 scan a warehouse (each file opens first-observation-only in a scratch
-frame — nothing in memory is disturbed), `local()` to hand the matching
+frame, so nothing in memory is disturbed), `local()` to hand the matching
 varlist to your next command, and `saving()` to export every tag as a
 machine-readable dataset. `srcfind tags` and `srcfind values` browse the
 tagging vocabulary a file already uses.
 
-## The ecosystem: four packages, one provenance story
+## The ecosystem: how these packages work together
 
-None of these is required — srctag/srcfind need only Stata 16 — but each
+None of these is required (srctag/srcfind need only Stata 16), but each
 connection makes the tags do more work.
 
 | Package | Connection | Install |
 |---|---|---|
 | **projectbuilder** | Its generated `300_labels.do` (the labeling stage of the numbered pipeline) is where tagging belongs: raw files identified, analytic file built, a commented `srctag` block already waiting. `projectbuilder check` reports whether srctag/srcfind are installed, beside every other companion. | `ssc install projectbuilder` |
-| **combineall** | Writes `char[source]` **itself**: its harmonization layer stamps each mapped variable with `"oldname (file, year)"` while stacking yearly releases — so a combineall-built panel is srcfind-searchable with no srctag call at all. srctag then adds what the stamp lacks (an agency, a URL) without disturbing it. | `ssc install combineall` |
-| **datadictionary** | Harvests `char[source]` into a dedicated **srctag column** of its codebook workbook (with every other characteristic beside it), so the finished codebook answers the provenance question for someone without Stata. Its `dofile()` option snapshots *all* metadata — lineage tags included — into a relabel do-file. | `ssc install datadictionary` |
-| **srcfind** | Ships in this package: the reader for everything srctag writes. | (included) |
+| **combineall** | Writes `char[source]` **itself**: its harmonization layer stamps each mapped variable with `"oldname (file, year)"` while stacking yearly releases, so a combineall-built panel is srcfind-searchable with no srctag call at all. srctag then adds what the stamp lacks (an agency, a URL) without disturbing it. | `ssc install combineall` |
+| **datadictionary** | Harvests `char[source]` into a dedicated **srctag column** of its codebook workbook (with every other characteristic beside it), so the finished codebook answers the provenance question for someone without Stata. Its `dofile()` option snapshots *all* metadata, lineage tags included, into a relabel do-file. | `ssc install datadictionary` |
+| **srcfind** | Included in this package: the reader for everything srctag writes. | (included) |
 
 The round trip that makes the tags durable: send data out as a bare CSV,
 get it back edited, restore every tag in one `do`:
@@ -106,19 +106,20 @@ do relabel.do        // labels AND srctags restored
 srctag sign          // re-fingerprint the returned data
 ```
 
-The last step is `sign`, not `verify`: the signature lives in dataset-level
-characteristics, which a CSV cannot carry, so the returned file has no
-signature to check.
+The last step is `sign`, not `verify`: `sign` stores the signature in
+dataset-level characteristics, which a CSV cannot store, so the returned
+file has no signature to check.
 
 For corrections to the tags themselves, export with `srcfind , all
 saving("lineage.dta")`, let the reviewer edit that file, and fold the
-edits back with `srctag apply using "lineage.dta", replace` — guarded,
-with a row-by-row receipt. (The datadictionary workbook is for reading;
-route metadata corrections through this file instead.)
+edits back with `srctag apply using "lineage.dta", replace`. The overwrite
+guard still applies, and a receipt reports every row. (The datadictionary
+workbook is for reading; route metadata corrections through this file
+instead.)
 
 ## Testing
 
-A test battery ships as an ancillary file. Get it with `ssc install srctag, all`, or from GitHub with:
+The package includes a test battery as an ancillary file. Get it with `ssc install srctag, all`, or from GitHub with:
 
 ```stata
 net get srctag, from("https://raw.githubusercontent.com/ericabooth/srctag-stata-public/main/")
@@ -136,6 +137,11 @@ exports, sign/verify, `$` inside tag text, and the 80-column apply receipt.
 
 ## Changes
 
+- **2.0.4 (2026-12-10):** wording only. Error messages, help files, and
+  comments use plainer verbs (the overwrite error now says a variable
+  "already has" the tag), the help files and package description give the
+  authors' affiliations, and the README drops its dashes. No change in
+  behavior.
 - **2.0.3 (2026-11-26):** the `srctag apply` receipt fits in 80 columns; its
   two longest lines (the src_vintage skip line and the signed-data hint) now
   continue on a second line, and a long list of skipped variables wraps.
@@ -164,9 +170,12 @@ exports, sign/verify, `$` inside tag text, and the 80-column apply receipt.
 
 ## Authors
 
-- Eric A. Booth — eric.a.booth@gmail.com
-- Elizabeth Teas — easohns@gmail.com
+Eric A. Booth, Sr Researcher, Texas 2036 (eric.a.booth@gmail.com)
+
+Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC (easohns@gmail.com)
+
+Support: eric.a.booth@gmail.com
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

@@ -1,5 +1,7 @@
-*! version 2.0.3  Eric A. Booth and Elizabeth Teas  26nov2026
+*! version 2.0.4  Eric A. Booth and Elizabeth Teas  10dec2026
 *! srcfind: find variables by their srctag source lineage
+*! v2.0.4 wording only: plainer help text and comments; no change in
+*!        behavior.
 *! v2.0.3 saving(file, replace) no longer prints a "(file ... not found)"
 *!        note when the file (or the scratch postfile) does not exist yet.
 *! v2.0.1 keeps a $ inside tag text: report lines, matching, saving()
@@ -153,7 +155,7 @@ program define srcfind, rclass
     }
 end
 
-* ---- srcfind_savefinish: land the posted metadataset where asked ---------
+* ---- srcfind_savefinish: save the posted metadataset where asked ---------
 program define srcfind_savefinish
     version 16.0
     args res target rep
@@ -301,7 +303,7 @@ end
 
 * ---- srcfind tags [, all nolinks] ----------------------------------------
 * List the lineage characteristic NAMES in the data in memory, with the
-* count of variables carrying each.  -all- widens the sweep to every
+* count of variables that have each.  -all- widens the sweep to every
 * characteristic, not just source/source_* and src_*.
 program define srcfind_tags, rclass
     version 16.0
@@ -360,7 +362,7 @@ program define srcfind_values, rclass
 
     capture unab allv : *
     if _rc local allv ""
-    * Distinct values can hold spaces, so index them in numbered locals.
+    * Distinct values can contain spaces, so index them in numbered locals.
     local nvals = 0
     foreach v of local allv {
         local cv : char `v'[`cname']

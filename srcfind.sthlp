@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 2.0.3 26nov2026 Eric A. Booth and Elizabeth Teas}{...}
+{* *! version 2.0.4 10dec2026 Eric A. Booth and Elizabeth Teas}{...}
 {vieweralsosee "srctag" "help srctag"}{...}
 {vieweralsosee "[P] char" "help char"}{...}
 {vieweralsosee "[D] lookfor" "help lookfor"}{...}
@@ -60,8 +60,8 @@ parentheses, its vintage:{p_end}
 {txt}{...}
 
 {pstd}
-The matches land in {cmd:r(varlist)} and, with {opt local()}, in a macro
-of your choosing, so a search feeds the next command:
+{cmd:srcfind} returns the matches in {cmd:r(varlist)} and, with
+{opt local()}, in a macro of your choosing, so a search feeds the next command:
 {cmd:srcfind TWC, local(v)} then {cmd:summarize `v'}.{p_end}
 
 {pstd}
@@ -85,7 +85,7 @@ argument; the two forms are equivalent.{p_end}
 that appears in some URL.{p_end}
 
 {phang}
-{cmd:all} lists every variable that carries any lineage tag, with no
+{cmd:all} lists every variable that has any lineage tag, with no
 pattern needed.{p_end}
 
 {phang}
@@ -136,7 +136,7 @@ stored.{p_end}
 
 {pstd}
 {cmd:srcfind {it:pattern}, dir({it:folder})} answers the provenance
-question across a folder of {cmd:.dta} files: which files hold variables
+question across a folder of {cmd:.dta} files: which files contain variables
 from this source? Each file is opened in a scratch {help frames:frame},
 first observation only, so the scan reads headers and characteristics
 without loading the data and without disturbing what is in memory.
@@ -159,8 +159,9 @@ lists the ones with at least one match.{p_end}
 {title:Audits: enforcing a tagging discipline}
 
 {pstd}
-Tagging pays off only if it is complete, and completeness is checkable.
-{cmd:srcfind, untagged} lists the variables that carry no lineage tag;
+A tag search finds every variable from a source only if every variable is
+tagged, and you can check that. {cmd:srcfind, untagged} lists the variables
+that have no lineage tag;
 an empty answer means the file is fully documented. Two lines make it a
 contract at the top of a do-file:{p_end}
 
@@ -172,7 +173,7 @@ contract at the top of a do-file:{p_end}
 {pstd}
 Derived variables count too. A year extracted from filenames, an index
 you constructed, a flag you generated: each is a variable someone will
-ask about, so the contract passes only when they carry their own source
+ask about, so the contract passes only when they have their own source
 (for example, {cmd:srctag year, source(derived by combineall from the filenames)}).{p_end}
 
 {pstd}
@@ -190,7 +191,7 @@ searches is written by two tools, and its results feed both machines
 and people.{p_end}
 
 {pstd}
-{bf:Tags come from srctag} (ships in this package), the deliberate
+{bf:Tags come from srctag} (included in this package), the deliberate
 stamps, and {bf:from combineall} (SSC:
 {cmd:ssc install combineall}), whose harmonization layer writes
 {cmd:char[source]} as {cmd:"oldname (file, year)"} automatically while
@@ -227,7 +228,7 @@ project:{p_end}
 
 {pstd}
 The full tagging story, including {cmd:datadictionary}'s
-{cmd:dofile()} round trip that restores every tag after data travel
+{cmd:dofile()} round trip that restores every tag after the data pass
 through R, Python, or Excel, is in
 {help srctag##ecosystem:srctag's ecosystem section}.{p_end}
 
@@ -237,7 +238,7 @@ through R, Python, or Excel, is in
 
 {phang}
 {cmd:srcfind tags} lists the lineage characteristic {it:names} present in
-memory, with the count of variables carrying each; every name is a
+memory, with the count of variables that have each; every name is a
 clickable {cmd:srcfind values} search. {cmd:all} widens the sweep to
 every characteristic, not just the lineage schemas. {opt nolinks} prints
 plain text.{p_end}
@@ -333,12 +334,15 @@ then act on what came back:{p_end}
 {title:Authors}
 
 {pstd}
-Eric A. Booth{break}
+Eric A. Booth, Sr Researcher, Texas 2036{break}
 {browse "mailto:eric.a.booth@gmail.com":eric.a.booth@gmail.com}{p_end}
 
 {pstd}
-Elizabeth Teas{break}
+Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC{break}
 {browse "mailto:easohns@gmail.com":easohns@gmail.com}{p_end}
+
+{pstd}
+Support: {browse "mailto:eric.a.booth@gmail.com":eric.a.booth@gmail.com}{p_end}
 
 {pstd}
 Companion package to {it:Applied Program Evaluation Using Stata}.{p_end}
