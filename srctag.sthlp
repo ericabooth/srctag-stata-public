@@ -57,8 +57,8 @@ synonym for {cmd:show}.{p_end}
 {help char:characteristics}, the metadata slot that Stata saves with the
 dataset and keeps through every later {cmd:merge} and {cmd:append}. Stamp
 the sources once at import, and months later
-{cmd:srcfind dealer} answers "which variables came from the dealer file?"
-from the file itself rather than from anyone's memory.{p_end}
+{cmd:srcfind dealer} lists the variables that came from the dealer file,
+using the file itself rather than anyone's memory.{p_end}
 
 {pstd}
 {cmd:srctag} writes two schemas, and a call can use both. The simple one
@@ -71,20 +71,20 @@ structured one is {opt agency()}, {opt dataset()}, {opt url()}, and
 any field the schema does not name. The structured schema's name for the
 vintage is {cmd:src_vintage}; {opt vintage()} writes it too, with the same
 value as {cmd:source_vintage}. Use the simple schema when one line of
-text answers the provenance question; add structured fields when different
+text is enough to record the provenance; add structured fields when different
 consumers need different pieces (the URL for the analyst, the agency for
-the client memo). {helpb srcfind} searches both without being told
+the client memo). {helpb srcfind} searches both; you do not have to say
 which.{p_end}
 
 {pstd}
-{cmd:srctag} refuses to {it:change} an existing tag unless told
+{cmd:srctag} refuses to {it:change} an existing tag unless you specify
 {cmd:replace}, so lineage cannot be overwritten silently. Re-stamping the
 identical value is a no-op rather than an error, which keeps a tagging
 do-file rerunnable top to bottom.{p_end}
 
 {pstd}
 Each distinct {opt source()} value is also added to a dataset-level
-manifest in {cmd:_dta[sources]}, one glance at which lists every source
+manifest in {cmd:_dta[sources]}, which lists every source
 represented in the file ({cmd:char list _dta[sources]}).{p_end}
 
 
@@ -141,18 +141,18 @@ link.{p_end}
 
 {phang}
 {cmd:srctag apply using} {it:filename} folds edited lineage metadata back
-into the data in memory. The file is the layout {helpb srcfind}'s
-{opt saving()} writes -- string variables {cmd:varname}, {cmd:charname},
-and {cmd:value}, one row per tag ({cmd:file}, if present, is ignored) --
+into the data in memory. The file has the layout that {helpb srcfind}'s
+{opt saving()} writes (string variables {cmd:varname}, {cmd:charname},
+and {cmd:value}, one row per tag; {cmd:file}, if present, is ignored),
 so the review loop is: export the tags, let a reviewer correct them in
 the Data Editor or a spreadsheet, apply the corrections. The overwrite
-guard holds: a row that would {it:change} an existing tag is held back
-unless {cmd:replace} is given, and a receipt reports every row's fate --
+guard still applies: a row that would {it:change} an existing tag is held back
+unless {cmd:replace} is given, and a receipt reports what happened to every row:
 applied, already current, held, or skipped (variable not in memory, or an
 invalid characteristic name). A variable's {cmd:source_vintage} row also
 sets its {cmd:src_vintage}; its own {cmd:src_vintage} row is discarded,
-and the receipt reports it two ways -- a silent skip when the row's
-value already matches the {cmd:source_vintage} row, and a warning naming
+and the receipt reports it in one of two ways: as a silent skip when the row's
+value already matches the {cmd:source_vintage} row, or as a warning naming
 the row when the two disagree. To change the vintage, edit the
 {cmd:source_vintage} row. An applied {cmd:source} value joins the
 {cmd:_dta[sources]} manifest. Stored results:
@@ -185,15 +185,15 @@ required, and {cmd:sign}/{cmd:verify} use Stata's own
 {helpb datasignature}. {bf:srcfind} is included in this package and is the
 reader for everything {cmd:srctag} writes; one install provides both
 commands (see {helpb srcfind} for the search, audit, and export side of
-the workflow). Three companion packages, each optional, make the tags do
-more work.{p_end}
+the workflow). The optional companion packages below extend what you can do
+with the tags.{p_end}
 
 {pstd}
 {bf:projectbuilder} (SSC: {cmd:ssc install projectbuilder}) scaffolds a
 project whose generated {cmd:300_labels.do} (the labeling stage of its
 numbered pipeline) is where the tagging belongs: the raw files are
 identified, the analytic file exists, and the do-file already contains a
-commented {cmd:srctag} block inviting the stamps. Tag there and every
+commented {cmd:srctag} block ready for the stamps. Tag there and every
 later stage inherits the lineage. {cmd:projectbuilder check} reports
 whether srctag/srcfind are installed, beside every other companion, with
 a clickable install command:{p_end}
@@ -228,9 +228,9 @@ stamp:{p_end}
 tags leave Stata. Its codebook workbook harvests {cmd:char[source]} into
 a dedicated {cmd:srctag} column (labeled "char [source] (written by
 srctag/combineall)") with every other characteristic, the structured
-{cmd:src_*} fields included, collected beside it, so the finished
-codebook answers the provenance question for someone who does not have
-Stata:{p_end}
+{cmd:src_*} fields included, collected beside it, so someone who does not have
+Stata can look up each variable's provenance in the finished
+codebook:{p_end}
 
 {cmd}{...}
         . srctag q_wage q_hours, source(TWC wage file) vintage(2026q2)
@@ -239,7 +239,7 @@ Stata:{p_end}
 {txt}{...}
 
 {pstd}
-{cmd:datadictionary}'s {cmd:dofile()} option closes the loop in the
+{cmd:datadictionary}'s {cmd:dofile()} option covers the
 other direction. It writes a relabel do-file that snapshots the current
 metadata (labels, formats, notes, and
 {it:all variable characteristics, lineage tags included}), so when the data go out as a bare CSV to a
@@ -284,8 +284,8 @@ instead.){p_end}
 {pstd}
 The last two lines matter: re-sign so the signing timestamp postdates the
 corrections, and rebuild the codebook so what people read matches what
-the file now says. If a relabel do-file exists (from
-{cmd:datadictionary, dofile()}), regenerate it too -- an old one would
+the file now contains. If a relabel do-file exists (from
+{cmd:datadictionary, dofile()}), regenerate it too, because an old one would
 restore the uncorrected tags on the next data round trip.{p_end}
 
 
@@ -326,8 +326,8 @@ field:{p_end}
         . srctag show headroom
 {txt}{...}
 
-{pstd}Each structured field is separately searchable, so the agency and
-the dataset answer different questions later:{p_end}
+{pstd}Each structured field is separately searchable, so later you can search
+by agency and by dataset separately:{p_end}
 {cmd}{...}
         . srcfind TWC, char(src_agency)       // everything from this agency
         . srcfind ledger, char(src_dataset)   // everything from this table

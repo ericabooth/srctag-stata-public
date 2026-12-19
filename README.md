@@ -77,7 +77,7 @@ contains-match by default, `exact`/`wildcard`/`casesensitive` modes,
 `char()` to restrict to one field, `all` to list every tagged variable,
 `untagged` to audit for missing tags, `not` to invert, `dir(folder)` to
 scan a warehouse (each file opens first-observation-only in a scratch
-frame, so nothing in memory is disturbed), `local()` to hand the matching
+frame, so nothing in memory is disturbed), `local()` to pass the matching
 varlist to your next command, and `saving()` to export every tag as a
 machine-readable dataset. `srcfind tags` and `srcfind values` browse the
 tagging vocabulary a file already uses.
@@ -85,13 +85,13 @@ tagging vocabulary a file already uses.
 ## The ecosystem: how these packages work together
 
 None of these is required (srctag/srcfind need only Stata 16), but each
-connection makes the tags do more work.
+connection extends what you can do with the tags.
 
 | Package | Connection | Install |
 |---|---|---|
-| **projectbuilder** | Its generated `300_labels.do` (the labeling stage of the numbered pipeline) is where tagging belongs: raw files identified, analytic file built, a commented `srctag` block already waiting. `projectbuilder check` reports whether srctag/srcfind are installed, beside every other companion. | `ssc install projectbuilder` |
+| **projectbuilder** | Its generated `300_labels.do` (the labeling stage of the numbered pipeline) is where tagging belongs: by then the raw files are identified, the analytic file is built, and the do-file already contains a commented `srctag` block. `projectbuilder check` reports whether srctag/srcfind are installed, beside every other companion. | `ssc install projectbuilder` |
 | **combineall** | Writes `char[source]` **itself**: its harmonization layer stamps each mapped variable with `"oldname (file, year)"` while stacking yearly releases, so a combineall-built panel is srcfind-searchable with no srctag call at all. srctag then adds what the stamp lacks (an agency, a URL) without disturbing it. | `ssc install combineall` |
-| **datadictionary** | Harvests `char[source]` into a dedicated **srctag column** of its codebook workbook (with every other characteristic beside it), so the finished codebook answers the provenance question for someone without Stata. Its `dofile()` option snapshots *all* metadata, lineage tags included, into a relabel do-file. | `ssc install datadictionary` |
+| **datadictionary** | Harvests `char[source]` into a dedicated **srctag column** of its codebook workbook (with every other characteristic beside it), so someone without Stata can look up each variable's provenance in the finished codebook. Its `dofile()` option snapshots *all* metadata, lineage tags included, into a relabel do-file. | `ssc install datadictionary` |
 | **srcfind** | Included in this package: the reader for everything srctag writes. | (included) |
 
 The round trip that makes the tags durable: send data out as a bare CSV,
@@ -154,8 +154,8 @@ exports, sign/verify, `$` inside tag text, and the 80-column apply receipt.
   schema's `src_vintage` showed a blank vintage. The `replace` guard still
   applies to `source_vintage` only, and `src_vintage` follows it. In
   `srctag apply`, a variable's `source_vintage` row sets both names; its
-  `src_vintage` row is discarded, and the receipt reports it two ways -- a
-  silent skip when the row's value matches `source_vintage`, and a warning
+  `src_vintage` row is discarded, and the receipt reports it in one of two ways: a
+  silent skip when the row's value matches `source_vintage`, or a warning
   naming the row when the two disagree, with the count returned in
   `r(n_mirror)` and `r(n_mirror_diff)`. `key(src_vintage)` sets only
   `src_vintage`; use `vintage()` or `key(source_vintage)` to set both schemas.
