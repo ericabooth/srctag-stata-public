@@ -303,9 +303,11 @@ source:{p_end}
         . srcfind TWC, char(src_agency) profile
 {txt}{...}
 
-{pstd}Scan a folder of .dta files without touching the data in memory,
-then act on what came back:{p_end}
+{pstd}Save the tagged data in a folder, scan that folder's .dta files without
+touching the data in memory, then act on what came back:{p_end}
 {cmd}{...}
+        . capture mkdir "warehouse"
+        . save "warehouse/auto_tagged.dta", replace
         . srcfind TWC, dir("warehouse")
         . di r(n) " matching variable(s) across " r(nfiles) " file(s)"
         . di `"files with matches: `r(files)'"'
