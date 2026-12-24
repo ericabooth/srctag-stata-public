@@ -92,6 +92,12 @@ pattern needed.{p_end}
 {opt untagged} lists the variables with {it:no} lineage tag at all; see
 {help srcfind##audits:Audits} below.{p_end}
 
+{pmore}
+For {cmd:all} and {opt untagged}, a lineage tag is {cmd:source} or a name that
+starts with {cmd:src_}. A variable whose only tag is {cmd:notes()} counts as
+untagged, because {cmd:source_notes} is searched only with
+{cmd:char(source_notes)}.{p_end}
+
 {phang}
 {cmd:not} inverts the match: the variables that do {it:not} match the
 pattern, tagged or not. A tagged non-match prints with its actual tag, an
@@ -111,7 +117,8 @@ the data in memory; see
 {phang}
 {opt local(macname)} leaves the matching varlist in a local macro in the
 calling scope, following the convention of {helpb findname}.
-{opt into(macname)} is a synonym kept for older scripts.{p_end}
+{opt into(macname)} is a synonym kept for older scripts. Both apply to
+in-memory searches only.{p_end}
 
 {phang}
 {opt saving(filename[, replace])} exports the results as a dataset: one

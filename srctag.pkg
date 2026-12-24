@@ -9,11 +9,11 @@ d change an existing tag unless told replace, keeps a dataset-level
 d manifest of every source in _dta[sources], and can sign the data
 d with -datasignature- so stale provenance is caught instead of
 d trusted. Companion command srcfind searches the tags: in memory or
-d across a whole folder of .dta files (read header-only in a frame,
-d so nothing in memory is disturbed), with contains, exact, wildcard,
-d and case-sensitive matching, an untagged audit, inverted matches,
-d results in r(varlist) and a macro of your choosing, and a
-d machine-readable export of every tag as a dataset. srcfind tags and
+d across a whole folder of .dta files (first observation only, in a
+d scratch frame, so nothing in memory is disturbed), with contains,
+d exact, wildcard, and case-sensitive matching, an untagged audit,
+d inverted matches, results in r(varlist) and a macro of your choosing,
+d and a machine-readable export of the tags as a dataset. srcfind tags and
 d srcfind values browse the tagging vocabulary a file already uses.
 d srctag apply folds a reviewer's edits to that exported file back
 d into the data, guarded and receipted, closing the human-review loop.
@@ -31,7 +31,7 @@ d Authors: Eric A. Booth, Sr Researcher, Texas 2036
 d          Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC
 d Support: eric.a.booth@gmail.com
 d
-d Distribution-Date: 20261221
+d Distribution-Date: 20261224
 d
 f srctag.ado
 f srctag.sthlp

@@ -33,7 +33,7 @@ Companion command {helpb srcfind} searches the stamps.{p_end}
 {opt cat:egory(text)} {opt key(name)} {opt val:ue(text)} {cmd:replace}]
 
 {p 8 16 2}
-{cmd:srctag} {cmd:show} {varlist}
+{cmd:srctag} {cmd:show} {it:varname} [{it:varname} ...]
 
 {p 8 16 2}
 {cmd:srctag} {cmd:apply} {cmd:using} {it:filename} [{cmd:,} {cmd:replace}]
@@ -108,7 +108,8 @@ or {cmd:srctag} 2.0.0 and 2.0.1, which wrote only {cmd:source_vintage}).
 {cmd:key(source_vintage)} behaves the same way.{p_end}
 
 {phang}
-{opt notes(text)} records free-text caveats in {cmd:source_notes}.{p_end}
+{opt notes(text)} records free-text caveats in {cmd:source_notes}, which
+{helpb srcfind} searches only with {cmd:char(source_notes)}.{p_end}
 
 {phang}
 {opt agency(text)}, {opt dataset(text)}, {opt url(text)}, and
@@ -133,9 +134,10 @@ variable, the characteristic, and the value it already has.{p_end}
 {title:Subcommands}
 
 {phang}
-{cmd:srctag show} {varlist} prints everything known about each variable's
-lineage: storage type, labels, both schemas' tags, and any other
-characteristics the variable has. Each tag value is a clickable
+{cmd:srctag show} {it:varname} [{it:varname} ...] prints everything known about
+each variable's lineage: storage type, labels, both schemas' tags, and any
+other characteristics the variable has. List the names one by one, because
+wildcards and ranges are not expanded. Each tag value is a clickable
 {helpb srcfind} search, and {cmd:src_url} is a clickable {cmd:browse}
 link.{p_end}
 
@@ -194,9 +196,9 @@ project whose generated {cmd:300_labels.do} (the labeling stage of its
 numbered pipeline) is where the tagging belongs: the raw files are
 identified, the analytic file exists, and the do-file already contains a
 commented {cmd:srctag} block ready for the stamps. Tag there and every
-later stage inherits the lineage. {cmd:projectbuilder check} reports
-whether srctag/srcfind are installed, beside every other companion, with
-a clickable install command:{p_end}
+later stage inherits the lineage. {cmd:projectbuilder check}
+({cmd:projectbuilder} 2.1.0 or newer) reports whether srctag/srcfind are
+installed, beside every other companion, with a clickable install command:{p_end}
 
 {cmd}{...}
         . projectbuilder CountyBudgets, data("budget_drop")
@@ -226,8 +228,7 @@ stamp:{p_end}
 {pstd}
 {bf:datadictionary} (SSC: {cmd:ssc install datadictionary}) is where the
 tags leave Stata. Its codebook workbook harvests {cmd:char[source]} into
-a dedicated {cmd:srctag} column (labeled "char [source] (written by
-srctag/combineall)") with every other characteristic, the structured
+a dedicated {cmd:srctag} column, with every other characteristic, the structured
 {cmd:src_*} fields included, collected beside it, so someone who does not have
 Stata can look up each variable's provenance in the finished
 codebook:{p_end}
@@ -248,9 +249,10 @@ restores every tag exactly as stamped:{p_end}
 
 {cmd}{...}
         . datadictionary, dofile("relabel.do")
-        . export delimited using "share.csv", nolabel replace
+        . export delimited using "share.csv", nolabel quote replace
         . * ... collaborator edits share.csv and returns it ...
-        . import delimited using "share.csv", varnames(1) case(preserve) clear
+        . import delimited using "share.csv", varnames(1)            ///
+              case(preserve) bindquote(strict) clear
         . do relabel.do                        // labels AND srctags restored
         . srctag sign                          // re-fingerprint the returned data
 {txt}{...}
@@ -265,8 +267,9 @@ it fresh.{p_end}
 {pstd}
 {bf:Human review of the metadata itself.} A reviewer who spots a wrong
 vintage or a misnamed agency needs a way to correct the {it:tags}, not
-the data. {helpb srcfind}'s {opt saving()} exports every tag as an
-editable dataset, one row per variable per characteristic, and
+the data. {helpb srcfind}'s {opt saving()} exports the tags as an
+editable dataset, one row per variable per characteristic (with {cmd:all}, a
+variable whose only tag is {opt notes()} is left out), and
 {cmd:srctag apply} folds the corrected file back in, with the overwrite
 guard and a receipt that accounts for every row. (Edits typed into the
 {cmd:datadictionary} workbook cannot be applied this way: the workbook
@@ -353,11 +356,21 @@ later:{p_end}
 
 {pstd}{cmd:srctag} is {help return:rclass} and stores:{p_end}
 
-{synoptset 16 tabbed}{...}
-{p2col 5 16 20 2: Scalars}{p_end}
+{synoptset 20 tabbed}{...}
+{p2col 5 20 24 2: Scalars}{p_end}
 {synopt:{cmd:r(n)}}number of variables stamped{p_end}
 {synopt:{cmd:r(match)}}({cmd:verify}) 1 when the signature matches{p_end}
-{p2col 5 16 20 2: Macros}{p_end}
+{synopt:{cmd:r(n_applied)}}({cmd:apply}) tags applied{p_end}
+{synopt:{cmd:r(n_same)}}({cmd:apply}) tags already current{p_end}
+{synopt:{cmd:r(n_held)}}({cmd:apply}) rows held back because {cmd:replace}
+was not given{p_end}
+{synopt:{cmd:r(n_skipped)}}({cmd:apply}) rows skipped because the variable is
+not in memory or the characteristic name is invalid{p_end}
+{synopt:{cmd:r(n_mirror)}}({cmd:apply}) {cmd:src_vintage} rows skipped because
+they match the {cmd:source_vintage} row{p_end}
+{synopt:{cmd:r(n_mirror_diff)}}({cmd:apply}) {cmd:src_vintage} rows discarded
+because they disagree with the {cmd:source_vintage} row{p_end}
+{p2col 5 20 24 2: Macros}{p_end}
 {synopt:{cmd:r(signature)}}({cmd:sign}) the stored data signature{p_end}
 {p2colreset}{...}
 

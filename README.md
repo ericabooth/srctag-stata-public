@@ -1,6 +1,8 @@
 # srctag + srcfind
 
-Stamp Stata variables with characteristics (meta-information) including: their source lineage, their category (e.g., survey construct, origin, topic), and search these tags/stamps
+Stamp Stata variables with characteristics (metadata stored with the data)
+that record each variable's source lineage and its category (for example a
+survey construct, an origin, or a topic), and search these tags
 in memory or across a whole folder of `.dta` files. The simplest question
 in applied work is often the hardest to answer on the spot: *where did
 this number come from?* `srctag` writes the answer into each variable's
@@ -78,9 +80,10 @@ contains-match by default, `exact`/`wildcard`/`casesensitive` modes,
 `untagged` to audit for missing tags, `not` to invert, `dir(folder)` to
 scan a warehouse (each file opens first-observation-only in a scratch
 frame, so nothing in memory is disturbed), `local()` to pass the matching
-varlist to your next command, and `saving()` to export every tag as a
-machine-readable dataset. `srcfind tags` and `srcfind values` browse the
-tagging vocabulary a file already uses.
+varlist to your next command, and `saving()` to export the matching
+variables' tags as a machine-readable dataset. A variable whose only tag is
+`notes()` counts as untagged; `char(source_notes)` finds it. `srcfind tags`
+and `srcfind values` browse the tagging vocabulary a file already uses.
 
 ## The ecosystem: how these packages work together
 
@@ -89,7 +92,7 @@ connection extends what you can do with the tags.
 
 | Package | Connection | Install |
 |---|---|---|
-| **projectbuilder** | Its generated `300_labels.do` (the labeling stage of the numbered pipeline) is where tagging belongs: by then the raw files are identified, the analytic file is built, and the do-file already contains a commented `srctag` block. `projectbuilder check` reports whether srctag/srcfind are installed, beside every other companion. | `ssc install projectbuilder` |
+| **projectbuilder** | Its generated `300_labels.do` (the labeling stage of the numbered pipeline) is where tagging belongs: by then the raw files are identified, the analytic file is built, and the do-file already contains a commented `srctag` block. `projectbuilder check` (projectbuilder 2.1.0 or newer) reports whether srctag/srcfind are installed, beside every other companion. | `ssc install projectbuilder` |
 | **combineall** | Writes `char[source]` **itself**: its harmonization layer stamps each mapped variable with `"oldname (file, year)"` while stacking yearly releases, so a combineall-built panel is srcfind-searchable with no srctag call at all. srctag then adds what the stamp lacks (an agency, a URL) without disturbing it. | `ssc install combineall` |
 | **datadictionary** | Harvests `char[source]` into a dedicated **srctag column** of its codebook workbook (with every other characteristic beside it), so someone without Stata can look up each variable's provenance in the finished codebook. Its `dofile()` option snapshots *all* metadata, lineage tags included, into a relabel do-file. | `ssc install datadictionary` |
 | **srcfind** | Included in this package: the reader for everything srctag writes. | (included) |
@@ -99,9 +102,9 @@ get it back edited, restore every tag in one `do`:
 
 ```stata
 datadictionary, dofile("relabel.do")
-export delimited using "share.csv", nolabel replace
+export delimited using "share.csv", nolabel quote replace
 * ... collaborator edits share.csv in R / Python / Excel ...
-import delimited using "share.csv", varnames(1) case(preserve) clear
+import delimited using "share.csv", varnames(1) case(preserve) bindquote(strict) clear
 do relabel.do        // labels AND srctags restored
 srctag sign          // re-fingerprint the returned data
 ```
@@ -167,6 +170,14 @@ exports, sign/verify, `$` inside tag text, and the 80-column apply receipt.
   with `srctag sign`, matching the help.
 - **2.0.0 (2026-08-08):** structured-field schema, `show`, warehouse scan, and
   `apply`.
+
+## Companion book
+
+`srctag` is used in Chapter 6 of:
+
+Booth, E. A., and E. Teas. January 2027. *Applied Program Evaluation Using Stata:
+A Practical Workflow from Data to Deliverables*. Austin, TX: Applied Evidence Press.
+<https://ericabooth.github.io/applied-evaluation-stata/>
 
 ## Authors
 
