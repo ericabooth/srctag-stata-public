@@ -1,15 +1,11 @@
 *! version 2.0.4  Eric A. Booth and Elizabeth Teas  10dec2026
 *! srcfind: find variables by their srctag source lineage
-*! v2.0.4 wording only: plainer help text and comments; no change in
-*!        behavior.
-*! v2.0.3 saving(file, replace) no longer prints a "(file ... not found)"
-*!        note when the file (or the scratch postfile) does not exist yet.
-*! v2.0.1 keeps a $ inside tag text: report lines, matching, saving()
-*!        rows, and srcfind values expand tag text through macval(), so a
-*!        saving()/srctag apply round trip no longer rewrites ?$where= URLs.
-*! v2.0.0 adds the warehouse scan (dir()), structured-field search,
-*!        exact/wildcard modes, untagged/not audits, saving() export,
-*!        local() hand-off, and the tags/values subcommands.
+* 2.0.4  10dec2026  plainer help
+* 2.0.3  26nov2026  same version number as srctag
+* 2.0.1  09nov2026  tag text may contain $
+* 2.0.0  08aug2026  warehouse scan (dir()), structured-field search, exact/wildcard
+*                   modes, untagged/not audits, saving() export, local() hand-off,
+*                   tags/values subcommands
 program define srcfind, rclass
     version 16.0
 

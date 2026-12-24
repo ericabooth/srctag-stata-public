@@ -140,35 +140,16 @@ exports, sign/verify, `$` inside tag text, and the 80-column apply receipt.
 
 ## Changes
 
-- **2.0.4 (2026-12-10):** wording only. Error messages, help files, and
-  comments use plainer verbs (the overwrite error now says a variable
-  "already has" the tag), the help files and package description give the
-  authors' affiliations, and the README drops its dashes. No change in
-  behavior.
-- **2.0.3 (2026-11-26):** the `srctag apply` receipt fits in 80 columns; its
-  two longest lines (the src_vintage skip line and the signed-data hint) now
-  continue on a second line, and a long list of skipped variables wraps.
-  `srcfind, saving(file, replace)` no longer prints a stray
-  "(file ... not found)" note when the file does not exist yet. srcfind
-  moves from 2.0.1 to 2.0.3 so both commands share the package version.
-- **2.0.2 (2026-11-20):** `vintage()` writes `src_vintage` as well as
-  `source_vintage`, as do `key(source_vintage)` and `srctag apply`. 2.0.0 and
-  2.0.1 wrote only `source_vintage`, so codebooks that read the structured
-  schema's `src_vintage` showed a blank vintage. The `replace` guard still
-  applies to `source_vintage` only, and `src_vintage` follows it. In
-  `srctag apply`, a variable's `source_vintage` row sets both names; its
-  `src_vintage` row is discarded, and the receipt reports it in one of two ways: a
-  silent skip when the row's value matches `source_vintage`, or a warning
-  naming the row when the two disagree, with the count returned in
-  `r(n_mirror)` and `r(n_mirror_diff)`. `key(src_vintage)` sets only
-  `src_vintage`; use `vintage()` or `key(source_vintage)` to set both schemas.
-- **2.0.1 (2026-11-09):** a `$` inside tag text (OData/Socrata
-  `?$where=` URLs, `$USD`) is kept everywhere. In 2.0.0, `srctag show`,
-  `srcfind` report lines and `saving()` rows, and the `_dta[sources]` manifest
-  macro-expanded it away, so a `saving()`/`srctag apply, replace` round trip
-  overwrote good tags with mangled ones. The README round-trip recipe now ends
-  with `srctag sign`, matching the help.
-- **2.0.0 (2026-08-08):** structured-field schema, `show`, warehouse scan, and
+- **2.0.4** (2026-12-10): plainer messages and help files.
+- **2.0.3** (2026-11-26): the `srctag apply` receipt fits in 80 columns.
+  `srcfind` has the package's version number.
+- **2.0.2** (2026-11-20): `vintage()`, `key(source_vintage)`, and `srctag apply`
+  write `src_vintage` as well as `source_vintage`. `r(n_mirror)` and
+  `r(n_mirror_diff)` count the `src_vintage` rows that `srctag apply` skips. The
+  help file gives the rules.
+- **2.0.1** (2026-11-09): tag text may contain `$`, as in OData and Socrata
+  `?$where=` addresses or `$USD`.
+- **2.0.0** (2026-08-08): structured-field schema, `show`, warehouse scan, and
   `apply`.
 
 ## Companion book

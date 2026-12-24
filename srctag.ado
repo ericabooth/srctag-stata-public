@@ -1,24 +1,15 @@
 *! version 2.0.4  Eric A. Booth and Elizabeth Teas  10dec2026
 *! srctag: stamp variables with their source lineage in characteristics
-*! v2.0.4 wording only: plainer error messages, help text, and comments;
-*!        no change in behavior.
-*! v2.0.3 the apply receipt fits in 80 columns: long lines continue on the
-*!        next line, and the list of skipped variables wraps.
-*! v2.0.2 every write of source_vintage (vintage(), key(source_vintage),
-*!        apply) also writes src_vintage, the structured schema's name for
-*!        the vintage, which 2.0.0 stopped writing; codebooks read it.
-*!        The apply receipt splits the two src_vintage-row cases: the
-*!        benign duplicate (value matches source_vintage) is skipped
-*!        silently, and a disagreement is discarded with a warning that
-*!        names the rows and says to edit source_vintage instead.
-*!        -key(src_vintage)- sets only src_vintage; source_vintage is not
-*!        backfilled.  Use -vintage()- or -key(source_vintage)- to set both.
-*! v2.0.1 keeps a $ inside tag text (OData/Socrata ?$where= URLs, "$USD"):
-*!        stamping, show, and the sources manifest expand tag text through
-*!        macval(), so nothing is macro-expanded away.
-*! v2.0.0 merges the structured-field schema (src_agency, src_dataset,
-*!        src_url, src_vintage, src_category, key/value) and the show
-*!        subcommand into the v1 source/vintage/notes front door.
+* 2.0.4  10dec2026  plainer messages and help
+* 2.0.3  26nov2026  the apply receipt fits in 80 columns
+* 2.0.2  20nov2026  every write of source_vintage (vintage(), key(source_vintage),
+*                   apply) also writes src_vintage, the structured schema's name
+*                   for the vintage; -key(src_vintage)- sets only src_vintage.
+*                   apply skips a src_vintage row whose value matches
+*                   source_vintage, and warns, naming the row, when they differ
+* 2.0.1  09nov2026  tag text may contain $
+* 2.0.0  08aug2026  structured-field schema (src_agency, src_dataset, src_url,
+*                   src_vintage, src_category, key/value), show, apply
 program define srctag, rclass
     version 16.0
 
