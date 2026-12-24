@@ -376,6 +376,18 @@ because they disagree with the {cmd:source_vintage} row{p_end}
 
 
 {marker authors}{...}
+{title:Companion book}
+
+{pstd}
+{cmd:srctag} is used in Chapter 6 of:{p_end}
+
+{phang}
+Booth, E. A., and E. Teas.  January 2027.
+{it:Applied Program Evaluation Using Stata: A Practical Workflow from Data to}
+{it:Deliverables}.  Austin, TX: Applied Evidence Press.
+{browse "https://ericabooth.github.io/applied-evaluation-stata/"}{p_end}
+
+
 {title:Authors}
 
 {pstd}
@@ -388,8 +400,5 @@ Elizabeth Teas, Sr Research Scientist, Far Harbor, LLC{break}
 
 {pstd}
 Support: {browse "mailto:eric.a.booth@gmail.com":eric.a.booth@gmail.com}{p_end}
-
-{pstd}
-Companion package to {it:Applied Program Evaluation Using Stata}.{p_end}
 
 {hline}
