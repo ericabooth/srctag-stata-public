@@ -51,6 +51,8 @@ srctag show headroom
 srcfind , untagged
 
 * search a whole warehouse folder without loading the data
+capture mkdir "warehouse"
+save "warehouse/auto_tagged.dta", replace
 srcfind TWC, dir("warehouse")
 
 * fingerprint the data the tags describe; catch staleness later

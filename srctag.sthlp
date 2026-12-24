@@ -139,7 +139,9 @@ each variable's lineage: storage type, labels, both schemas' tags, and any
 other characteristics the variable has. List the names one by one, because
 wildcards and ranges are not expanded. Each tag value is a clickable
 {helpb srcfind} search, and {cmd:src_url} is a clickable {cmd:browse}
-link.{p_end}
+link. To search the notes or a value that contains a comma, type the search
+yourself: {cmd:srcfind} {it:text}{cmd:, char(source_notes)}, or
+{cmd:srcfind "}{it:text}{cmd:"}.{p_end}
 
 {phang}
 {cmd:srctag apply using} {it:filename} folds edited lineage metadata back
@@ -195,7 +197,9 @@ with the tags.{p_end}
 project whose generated {cmd:300_labels.do} (the labeling stage of its
 numbered pipeline) is where the tagging belongs: the raw files are
 identified, the analytic file exists, and the do-file already contains a
-commented {cmd:srctag} block ready for the stamps. Tag there and every
+commented {cmd:srctag} block ready for the stamps. (The scaffold makes the
+analytic file with {cmd:convertanything} and {cmd:combineall}, so install those
+two from SSC first.) Tag there and every
 later stage inherits the lineage. {cmd:projectbuilder check}
 ({cmd:projectbuilder} 2.1.0 or newer) reports whether srctag/srcfind are
 installed, beside every other companion, with a clickable install command:{p_end}
