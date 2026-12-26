@@ -1,5 +1,7 @@
-*! version 2.0.4  Eric A. Booth and Elizabeth Teas  10dec2026
+*! version 2.0.5  Eric A. Booth and Elizabeth Teas  25dec2026
 *! srctag: stamp variables with their source lineage in characteristics
+* 2.0.5  25dec2026  the links in show search the notes, and values that contain a
+*                   comma
 * 2.0.4  10dec2026  plainer messages and help
 * 2.0.3  26nov2026  the apply receipt fits in 80 columns
 * 2.0.2  20nov2026  every write of source_vintage (vintage(), key(source_vintage),
@@ -212,9 +214,13 @@ program define srctag_show_one
     foreach c in source source_vintage source_notes {
         local cv : char `v'[`c']
         if `"`macval(cv)'"' != "" {
-            * the clickable command escapes $ so the search runs on the tag
-            local lk = subinstr(`"`macval(cv)'"', char(36), char(92) + char(36), .)
-            di as txt "  `c'" _col(20) ": " as res `"{stata `"srcfind `macval(lk)'"':`macval(cv)'}"'
+            * the clickable command escapes $ and quotes the text, so the search
+            * runs on the tag as it stands, commas included; srcfind reads the
+            * notes only when char() names them
+            local qn = (strpos(`"`macval(cv)'"', char(34)) == 0)
+            local lk = `qn' * char(34) + subinstr(`"`macval(cv)'"', char(36), char(92) + char(36), .) + `qn' * char(34)
+            local lo = cond("`c'" == "source_notes", ", char(source_notes)", "")
+            di as txt "  `c'" _col(20) ": " as res `"{stata `"srcfind `macval(lk)'`lo'"':`macval(cv)'}"'
         }
     }
     local svin : char `v'[source_vintage]
@@ -223,7 +229,8 @@ program define srctag_show_one
         * src_vintage normally repeats source_vintage, printed just above
         if "`c'" == "src_vintage" & `"`macval(cv)'"' == `"`macval(svin)'"' continue
         if `"`macval(cv)'"' != "" {
-            local lk = subinstr(`"`macval(cv)'"', char(36), char(92) + char(36), .)
+            local qn = (strpos(`"`macval(cv)'"', char(34)) == 0)
+            local lk = `qn' * char(34) + subinstr(`"`macval(cv)'"', char(36), char(92) + char(36), .) + `qn' * char(34)
             di as txt "  `c'" _col(20) ": " as res `"{stata `"srcfind `macval(lk)', char(`c')"':`macval(cv)'}"'
         }
     }

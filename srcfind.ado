@@ -1,5 +1,6 @@
-*! version 2.0.4  Eric A. Booth and Elizabeth Teas  10dec2026
+*! version 2.0.5  Eric A. Booth and Elizabeth Teas  25dec2026
 *! srcfind: find variables by their srctag source lineage
+* 2.0.5  25dec2026  the links in values search values that contain a comma
 * 2.0.4  10dec2026  plainer help
 * 2.0.3  26nov2026  same version number as srctag
 * 2.0.1  09nov2026  tag text may contain $
@@ -387,7 +388,9 @@ program define srcfind_values, rclass
     forvalues j = 1/`nvals' {
         if "`nolinks'" == "" {
             local opt = cond("`cname'" == "source", "", ", char(`cname')")
-            local lk = subinstr(`"`macval(val`j')'"', char(36), char(92) + char(36), .)
+            * $ escaped and the text quoted, so a value with a comma works too
+            local qn = (strpos(`"`macval(val`j')'"', char(34)) == 0)
+            local lk = `qn' * char(34) + subinstr(`"`macval(val`j')'"', char(36), char(92) + char(36), .) + `qn' * char(34)
             di as txt "  " as res `"{stata `"srcfind `macval(lk)'`opt'"':`macval(val`j')'}"' ///
                 as txt "  (vars=" as res `cnt`j'' as txt ")"
         }

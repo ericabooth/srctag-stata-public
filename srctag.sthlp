@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 2.0.4 10dec2026 Eric A. Booth and Elizabeth Teas}{...}
+{* *! version 2.0.5 25dec2026 Eric A. Booth and Elizabeth Teas}{...}
 {vieweralsosee "srcfind" "help srcfind"}{...}
 {vieweralsosee "[P] char" "help char"}{...}
 {vieweralsosee "[D] notes" "help notes"}{...}
@@ -139,9 +139,9 @@ each variable's lineage: storage type, labels, both schemas' tags, and any
 other characteristics the variable has. List the names one by one, because
 wildcards and ranges are not expanded. Each tag value is a clickable
 {helpb srcfind} search, and {cmd:src_url} is a clickable {cmd:browse}
-link. To search the notes or a value that contains a comma, type the search
-yourself: {cmd:srcfind} {it:text}{cmd:, char(source_notes)}, or
-{cmd:srcfind "}{it:text}{cmd:"}.{p_end}
+link. To type such a search yourself, add {cmd:char(source_notes)} for the
+notes, and put quotes around text that contains a comma:
+{cmd:srcfind "}{it:text}{cmd:", char(source_notes)}.{p_end}
 
 {phang}
 {cmd:srctag apply using} {it:filename} folds edited lineage metadata back

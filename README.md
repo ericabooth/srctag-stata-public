@@ -142,6 +142,7 @@ exports, sign/verify, `$` inside tag text, and the 80-column apply receipt.
 
 ## Changes
 
+- **2.0.5** (2026-12-25): the links that `srctag show` and `srcfind values` print search the notes, and values that contain a comma.
 - **2.0.4** (2026-12-10): plainer messages and help files.
 - **2.0.3** (2026-11-26): the `srctag apply` receipt fits in 80 columns.
   `srcfind` has the package's version number.

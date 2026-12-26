@@ -1,4 +1,4 @@
-* test_srctag.do -- behavioral contract for srctag + srcfind v2.0.4
+* test_srctag.do -- behavioral contract for srctag + srcfind v2.0.5
 * Run from the directory that contains srctag.ado and srcfind.ado:
 *   do test_srctag.do
 clear all
@@ -485,5 +485,41 @@ file close `fh'
 di as txt "longest receipt line: `maxlen'"
 assert `maxlen' <= 80 & `maxlen' > 60
 assert `ngone' == 12
+
+* --- (23) every search link in show and values finds the variable (2.0.5) ------
+* the links are read from a SMCL log and run as commands
+sysuse auto, clear
+char weight[source] "\$USD, wage file"
+char weight[source_vintage] "2024, second release"
+char weight[src_vintage] "2024, second release"
+char weight[source_notes] "self-reported; overstated, for pre-1975 models"
+char weight[src_agency] "Dept. of Labor, BLS"
+char weight[src_dataset] "\$USD wages in 2019"
+char weight[src_category] "plain text"
+tempfile sm23
+set linesize 255
+quietly log using `"`sm23'"', smcl replace name(sm23)
+srctag show weight
+srcfind values source
+srcfind values source_notes
+quietly log close sm23
+set linesize `ls0'
+* a link that lost the escape of $ would search for the global
+global USD "no such text"
+local nlink 0
+file open `fh' using `"`sm23'"', read text
+file read `fh' line
+while r(eof) == 0 {
+    mata: st_local("lk", regexm(st_local("line"), "\{stata " + char(96) + char(34) + "(srcfind .*)" + char(34) + char(39) + ":") ? regexs(1) : "")
+    if `"`macval(lk)'"' != "" {
+        `lk'
+        assert "`r(varlist)'" == "weight"
+        local ++nlink
+    }
+    file read `fh' line
+}
+file close `fh'
+assert `nlink' == 8
+global USD
 
 di as res "ALL TESTS PASSED"

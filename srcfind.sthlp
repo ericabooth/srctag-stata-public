@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 2.0.4 10dec2026 Eric A. Booth and Elizabeth Teas}{...}
+{* *! version 2.0.5 25dec2026 Eric A. Booth and Elizabeth Teas}{...}
 {vieweralsosee "srctag" "help srctag"}{...}
 {vieweralsosee "[P] char" "help char"}{...}
 {vieweralsosee "[D] lookfor" "help lookfor"}{...}
