@@ -85,7 +85,8 @@ do-file rerunnable top to bottom.{p_end}
 {pstd}
 Each distinct {opt source()} value is also added to a dataset-level
 manifest in {cmd:_dta[sources]}, which lists every source
-represented in the file ({cmd:char list _dta[sources]}).{p_end}
+stamped in this file ({cmd:char list _dta[sources]}).  After {cmd:merge}, only
+the master file's list is kept.{p_end}
 
 
 {marker options}{...}

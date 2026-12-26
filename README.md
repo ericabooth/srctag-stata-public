@@ -136,9 +136,10 @@ Then run it:
 stata-mp -b do test_srctag.do
 ```
 
-22 numbered blocks cover the tagging contract, guard semantics, the manifest,
+23 numbered blocks cover the tagging contract, guard semantics, the manifest,
 save/use persistence, every search mode, the warehouse scan, audits,
-exports, sign/verify, `$` inside tag text, and the 80-column apply receipt.
+exports, sign/verify, `$` inside tag text, the 80-column apply receipt,
+and the search links.
 
 ## Changes
 
